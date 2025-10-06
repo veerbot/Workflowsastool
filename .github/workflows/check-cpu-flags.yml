@@ -1,0 +1,19 @@
+name: Check CPU Instruction Sets
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/check-cpu-flags.yml"
+
+jobs:
+  check-cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show CPU model and flags
+        run: |
+          echo "=== CPU Info ==="
+          lscpu
+          echo ""
+          echo "=== CPU Flags ==="
+          grep -m1 'flags' /proc/cpuinfo | tr ' ' '\n' | sort | grep -E 'avx|vnni|sse'
